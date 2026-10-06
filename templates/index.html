@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniQR — Free Permanent QR Code Generator (Never Expires)</title>
+    <meta name="description" content="Generate high-resolution, 100% free static QR codes that never expire. Paste any link, customize colors, gradients, logos, and frame banners with zero subscription traps.">
+    <meta name="keywords" content="QR code generator, permanent QR code, non expiring QR code, free QR code, python QR generator, static QR code">
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Glow Elements -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand-logo">
+                <div class="logo-icon-wrap">
+                    <i data-lucide="qr-code"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="brand-name">Omni<span class="gradient-text">QR</span></span>
+                    <span class="brand-tagline">Permanent • Forever Free</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#generator-studio" class="nav-link active">Studio</a>
+                <a href="#why-static" class="nav-link">Why It Never Expires</a>
+                <a href="#use-cases" class="nav-link">Use Cases</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>Direct Encoding (No Expiration)</span>
+                </div>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i data-lucide="shield-check" class="badge-icon"></i>
+                <span>100% Static & Permanent • No Middleman Redirects • No Monthly Subscriptions</span>
+            </div>
+            <h1 class="hero-title">
+                Generate Stunning QR Codes <br>
+                That <span class="gradient-text">Never Expire.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Paste any link, text, contact, or Wi-Fi credentials. Your QR code directly encodes the raw data, ensuring unlimited lifetime scans without subscription renewals or broken redirect links.
+            </p>
+
+            <!-- Quick Paste Hero Bar -->
+            <div class="hero-quick-bar">
+                <div class="quick-input-wrapper">
+                    <i data-lucide="link" class="input-icon"></i>
+                    <input type="text" id="hero-quick-input" placeholder="Paste your link here (e.g. https://yourwebsite.com)..." autocomplete="off">
+                    <button id="hero-generate-btn" class="btn-primary">
+                        <span>Generate QR</span>
+                        <i data-lucide="sparkles"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Generator Studio Section -->
+    <main id="generator-studio" class="studio-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Studio</span>
+                <h2 class="section-title">Customize & Download Your QR Code</h2>
+                <p class="section-desc">Real-time dynamic preview, custom gradient masks, shape modules, logo embedding, and print-ready vector formats.</p>
+            </div>
+
+            <div class="studio-grid">
+                <!-- Left Pane: Studio Controls -->
+                <div class="studio-panel controls-panel glass-card">
+                    <!-- Tab Selector for Data Types -->
+                    <div class="content-type-tabs">
+                        <button class="type-tab active" data-type="url">
+                            <i data-lucide="globe"></i>
+                            <span>Website URL</span>
+                        </button>
+                        <button class="type-tab" data-type="text">
+                            <i data-lucide="file-text"></i>
+                            <span>Plain Text</span>
+                        </button>
+                        <button class="type-tab" data-type="wifi">
+                            <i data-lucide="wifi"></i>
+                            <span>Wi-Fi Network</span>
+                        </button>
+                        <button class="type-tab" data-type="vcard">
+                            <i data-lucide="contact"></i>
+                            <span>vCard Contact</span>
+                        </button>
+                        <button class="type-tab" data-type="email">
+                            <i data-lucide="mail"></i>
+                            <span>Email</span>
+                        </button>
+                        <button class="type-tab" data-type="phone">
+                            <i data-lucide="phone"></i>
+                            <span>Phone</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Input Forms -->
+                    <div class="input-forms-container">
+                        <!-- URL Form -->
+                        <div class="form-pane active" id="form-url">
+                            <label class="form-label" for="input-url">Destination Link / URL</label>
+                            <div class="input-with-button">
+                                <input type="url" id="input-url" class="form-input" placeholder="https://example.com/my-page" value="https://google.com">
+                                <button type="button" class="btn-secondary btn-icon-only" id="paste-url-btn" title="Paste from Clipboard">
+                                    <i data-lucide="clipboard"></i>
+                                </button>
+                            </div>
+                            <div class="quick-prefix-chips">
+                                <button type="button" class="chip" data-prefix="https://">https://</button>
+                                <button type="button" class="chip" data-prefix="https://www.">https://www.</button>
+                                <button type="button" class="chip" data-prefix="https://instagram.com/">Instagram</button>
+                                <button type="button" class="chip" data-prefix="https://wa.me/">WhatsApp</button>
+                                <button type="button" class="chip" data-prefix="https://youtube.com/">YouTube</button>
+                            </div>
+                        </div>
+
+                        <!-- Plain Text Form -->
+                        <div class="form-pane" id="form-text">
+                            <label class="form-label" for="input-text">Text Content or Note</label>
+                            <textarea id="input-text" class="form-textarea" rows="3" placeholder="Type or paste any message, promo code, or instructions..."></textarea>
+                        </div>
+
+                        <!-- Wi-Fi Form -->
+                        <div class="form-pane" id="form-wifi">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label class="form-label" for="wifi-ssid">Network Name (SSID)</label>
+                                    <input type="text" id="wifi-ssid" class="form-input" placeholder="Home or Office Wi-Fi">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="form-label" for="wifi-encryption">Security</label>
+                                    <select id="wifi-encryption" class="form-select">
+                                        <option value="WPA">WPA/WPA2</option>
+                                        <option value="WEP">WEP</option>
+                                        <option value="nopass">None (Open)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="wifi-pass">Wi-Fi Password</label>
+                                <input type="password" id="wifi-pass" class="form-input" placeholder="Network password">
+                            </div>
+                            <div class="form-checkbox-label">
+                                <input type="checkbox" id="wifi-hidden">
+                                <label for="wifi-hidden">Hidden Network</label>
+                            </div>
+                        </div>
+
+                        <!-- vCard Form -->
+                        <div class="form-pane" id="form-vcard">
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label class="form-label" for="vcard-fn">First Name</label>
+                                    <input type="text" id="vcard-fn" class="form-input" placeholder="John">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="form-label" for="vcard-ln">Last Name</label>
+                                    <input type="text" id="vcard-ln" class="form-input" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label class="form-label" for="vcard-tel">Phone</label>
+                                    <input type="tel" id="vcard-tel" class="form-input" placeholder="+1 555 123 4567">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="form-label" for="vcard-email">Email</label>
+                                    <input type="email" id="vcard-email" class="form-input" placeholder="john@company.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="vcard-org">Organization / Title</label>
+                                <input type="text" id="vcard-org" class="form-input" placeholder="Lead Engineer, Acme Corp">
+                            </div>
+                        </div>
+
+                        <!-- Email Form -->
+                        <div class="form-pane" id="form-email">
+                            <div class="form-group">
+                                <label class="form-label" for="email-to">Recipient Email Address</label>
+                                <input type="email" id="email-to" class="form-input" placeholder="contact@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email-subject">Subject</label>
+                                <input type="text" id="email-subject" class="form-input" placeholder="Inquiry from QR Code">
+                            </div>
+                        </div>
+
+                        <!-- Phone Form -->
+                        <div class="form-pane" id="form-phone">
+                            <div class="form-group">
+                                <label class="form-label" for="phone-number">Phone Number with Country Code</label>
+                                <input type="tel" id="phone-number" class="form-input" placeholder="+1 800 555 0199">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preset Themes Bar -->
+                    <div class="accordion-item open">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="palette"></i> Preset Themes</span>
+                            <span class="badge-small">Instant</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="presets-grid">
+                                {% for p in presets %}
+                                <button type="button" class="preset-card" 
+                                    data-preset-id="{{ p.id }}"
+                                    data-fg="{{ p.fg_color }}"
+                                    data-bg="{{ p.bg_color }}"
+                                    data-gradient="{{ p.gradient_color or '' }}"
+                                    data-gradient-type="{{ p.gradient_type }}"
+                                    data-drawer="{{ p.drawer_style }}">
+                                    <span class="preset-preview-dot" style="background: {{ p.fg_color }};"></span>
+                                    <span class="preset-name">{{ p.name }}</span>
+                                </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Style & Module Shapes -->
+                    <div class="accordion-item open">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="shapes"></i> Pattern & Module Shape</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="shape-selector">
+                                <button type="button" class="shape-btn active" data-drawer="rounded">
+                                    <div class="shape-icon shape-rounded"></div>
+                                    <span>Rounded</span>
+                                </button>
+                                <button type="button" class="shape-btn" data-drawer="circle">
+                                    <div class="shape-icon shape-circle"></div>
+                                    <span>Circle Dots</span>
+                                </button>
+                                <button type="button" class="shape-btn" data-drawer="square">
+                                    <div class="shape-icon shape-square"></div>
+                                    <span>Classic Square</span>
+                                </button>
+                                <button type="button" class="shape-btn" data-drawer="gapped">
+                                    <div class="shape-icon shape-gapped"></div>
+                                    <span>Gapped Tiles</span>
+                                </button>
+                                <button type="button" class="shape-btn" data-drawer="vertical_bars">
+                                    <div class="shape-icon shape-vbars"></div>
+                                    <span>Vertical Bars</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color & Gradient Suite -->
+                    <div class="accordion-item open">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="paint-bucket"></i> Colors & Gradients</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="color-pickers-row">
+                                <div class="color-picker-box">
+                                    <label for="color-fg">QR Pattern Color</label>
+                                    <div class="color-input-wrapper">
+                                        <input type="color" id="color-fg" value="#0f172a">
+                                        <input type="text" id="color-fg-text" class="color-text-input" value="#0F172A">
+                                    </div>
+                                </div>
+                                <div class="color-picker-box">
+                                    <label for="color-bg">Background Color</label>
+                                    <div class="color-input-wrapper">
+                                        <input type="color" id="color-bg" value="#ffffff">
+                                        <input type="text" id="color-bg-text" class="color-text-input" value="#FFFFFF">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gradient Toggle -->
+                            <div class="gradient-control-group">
+                                <div class="toggle-row">
+                                    <label class="switch">
+                                        <input type="checkbox" id="enable-gradient">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span class="toggle-label">Enable Smooth Dual-Tone Gradient</span>
+                                </div>
+                                <div id="gradient-options" class="gradient-options hidden">
+                                    <div class="form-row">
+                                        <div class="form-group flex-1">
+                                            <label for="color-gradient">Gradient Target Color</label>
+                                            <div class="color-input-wrapper">
+                                                <input type="color" id="color-gradient" value="#6366f1">
+                                                <input type="text" id="color-gradient-text" class="color-text-input" value="#6366F1">
+                                            </div>
+                                        </div>
+                                        <div class="form-group flex-1">
+                                            <label for="gradient-type-select">Gradient Flow</label>
+                                            <select id="gradient-type-select" class="form-select">
+                                                <option value="radial">Radial (Center Out)</option>
+                                                <option value="horizontal">Horizontal (Left to Right)</option>
+                                                <option value="vertical">Vertical (Top to Bottom)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Logo & Branding -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="image"></i> Center Logo & Icon</span>
+                            <span class="badge-small">Optional</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="helper-text">Add your company logo or pick an icon for instant recognizability.</p>
+                            
+                            <!-- Preset Icons -->
+                            <div class="icon-preset-list">
+                                <button type="button" class="icon-chip active" data-icon="none">None</button>
+                                <button type="button" class="icon-chip" data-icon="web"><i data-lucide="globe"></i> Web</button>
+                                <button type="button" class="icon-chip" data-icon="link"><i data-lucide="link-2"></i> Link</button>
+                                <button type="button" class="icon-chip" data-icon="star"><i data-lucide="star"></i> Star</button>
+                                <button type="button" class="icon-chip" data-icon="shop"><i data-lucide="shopping-bag"></i> Shop</button>
+                                <button type="button" class="icon-chip" data-icon="heart"><i data-lucide="heart"></i> Heart</button>
+                            </div>
+
+                            <!-- Custom Upload Dropzone -->
+                            <div class="file-dropzone" id="logo-dropzone">
+                                <input type="file" id="logo-upload" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="file-input-hidden">
+                                <div class="dropzone-inner" id="dropzone-prompt">
+                                    <i data-lucide="upload-cloud" class="dropzone-icon"></i>
+                                    <span>Drag & drop custom logo or <strong class="text-accent">browse file</strong></span>
+                                    <span class="dropzone-hint">PNG, JPG, SVG with transparent background recommended</span>
+                                </div>
+                                <div class="dropzone-preview hidden" id="dropzone-preview-wrap">
+                                    <img id="logo-preview-img" src="" alt="Logo Preview">
+                                    <div class="logo-info">
+                                        <span id="logo-file-name">logo.png</span>
+                                        <button type="button" id="remove-logo-btn" class="btn-text-danger"><i data-lucide="trash-2"></i> Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framing & Call to Action Banner -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="credit-card"></i> Frame & Call to Action Banner</span>
+                            <span class="badge-small">Increases Scans</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="toggle-row">
+                                <label class="switch">
+                                    <input type="checkbox" id="enable-frame">
+                                    <span class="slider round"></span>
+                                </label>
+                                <span class="toggle-label">Add Elegant Frame Card & "SCAN ME" Banner</span>
+                            </div>
+
+                            <div id="frame-options" class="frame-options hidden">
+                                <div class="form-group">
+                                    <label for="frame-text-input">Call to Action Text</label>
+                                    <input type="text" id="frame-text-input" class="form-input" placeholder="SCAN ME" value="SCAN ME">
+                                </div>
+                                <div class="quick-frame-chips">
+                                    <button type="button" class="chip frame-chip" data-text="SCAN ME">SCAN ME</button>
+                                    <button type="button" class="chip frame-chip" data-text="VISIT WEBSITE">VISIT WEBSITE</button>
+                                    <button type="button" class="chip frame-chip" data-text="VIEW MENU">VIEW MENU</button>
+                                    <button type="button" class="chip frame-chip" data-text="CONNECT WI-FI">CONNECT WI-FI</button>
+                                    <button type="button" class="chip frame-chip" data-text="SAVE CONTACT">SAVE CONTACT</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Precision Settings -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-title"><i data-lucide="sliders"></i> Advanced Precision & Error Correction</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="form-group">
+                                <label for="ec-select">Error Correction Resilience</label>
+                                <select id="ec-select" class="form-select">
+                                    <option value="H" selected>High (30% Damage / Logo Resilience) - Recommended</option>
+                                    <option value="Q">Quartile (25% Resilience)</option>
+                                    <option value="M">Medium (15% Resilience)</option>
+                                    <option value="L">Low (7% Resilience - Smallest Modules)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <div class="slider-header">
+                                    <label for="resolution-slider">Master Export Resolution (Print Quality)</label>
+                                    <span id="resolution-label" class="badge-value">1200 x 1200 px</span>
+                                </div>
+                                <input type="range" id="resolution-slider" min="8" max="30" value="16" class="form-range">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pane: Live Master Preview & Export Hub -->
+                <div class="studio-panel preview-panel">
+                    <div class="preview-sticky-wrap">
+                        <div class="preview-card glass-card">
+                            <!-- Preview Header -->
+                            <div class="preview-header">
+                                <div class="preview-status">
+                                    <span class="live-dot"></span>
+                                    <span class="preview-title">Live Master Preview</span>
+                                </div>
+                                <span class="permanent-badge">
+                                    <i data-lucide="lock"></i> 100% Static & Permanent
+                                </span>
+                            </div>
+
+                            <!-- QR Image Stage -->
+                            <div class="qr-stage" id="qr-stage">
+                                <div class="qr-loading-overlay hidden" id="qr-spinner">
+                                    <div class="spinner"></div>
+                                </div>
+                                <img id="qr-main-image" src="" alt="Generated Permanent QR Code" class="qr-img">
+                            </div>
+
+                            <!-- Scan Simulator Info Card -->
+                            <div class="scan-simulator-card">
+                                <div class="sim-header">
+                                    <i data-lucide="smartphone"></i>
+                                    <span>Phone Scanner Simulation:</span>
+                                </div>
+                                <div class="sim-content">
+                                    <span class="sim-encoded-text" id="sim-display-text">https://google.com</span>
+                                </div>
+                                <a href="https://google.com" target="_blank" rel="noopener noreferrer" id="sim-test-link" class="btn-test-link">
+                                    <span>Test Link</span>
+                                    <i data-lucide="external-link"></i>
+                                </a>
+                            </div>
+
+                            <!-- Action & Download Buttons -->
+                            <div class="export-actions-grid">
+                                <button id="btn-download-png" class="btn-primary btn-block">
+                                    <i data-lucide="download"></i>
+                                    <span>Download High-Res PNG</span>
+                                </button>
+                                
+                                <div class="btn-group-row">
+                                    <button id="btn-download-svg" class="btn-secondary flex-1" title="Vector SVG for printing">
+                                        <i data-lucide="file-code"></i>
+                                        <span>SVG Vector</span>
+                                    </button>
+                                    <button id="btn-copy-clipboard" class="btn-secondary flex-1" title="Copy QR to clipboard">
+                                        <i data-lucide="copy"></i>
+                                        <span>Copy Image</span>
+                                    </button>
+                                    <button id="btn-print-qr" class="btn-secondary btn-icon-only" title="Direct Print">
+                                        <i data-lucide="printer"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Format Dropdown Option -->
+                            <div class="alt-formats-row">
+                                <span>Other Formats:</span>
+                                <button class="alt-fmt-btn" data-fmt="JPEG">JPG</button>
+                                <button class="alt-fmt-btn" data-fmt="WEBP">WEBP</button>
+                            </div>
+                        </div>
+
+                        <!-- Generation History Drawer -->
+                        <div class="history-card glass-card">
+                            <div class="history-header">
+                                <span class="history-title"><i data-lucide="history"></i> Recent Session Codes</span>
+                                <button type="button" id="clear-history-btn" class="btn-text-muted">Clear</button>
+                            </div>
+                            <div class="history-list" id="history-items">
+                                <div class="history-empty">Generated codes will be listed here for quick retrieval.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Why Static QR Codes Never Expire Section -->
+    <section id="why-static" class="info-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Direct Encoding Architecture</span>
+                <h2 class="section-title">Static vs. The "Free Trial" Dynamic Trap</h2>
+                <p class="section-desc">Understand why typical online QR code generators stop working after 14 days and how our static solution ensures permanent reliability.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Our Static QR -->
+                <div class="comparison-card feature-card-glow glass-card">
+                    <div class="card-tag tag-success">
+                        <i data-lucide="check-circle-2"></i> Our Direct Static QR Code
+                    </div>
+                    <h3 class="card-heading">100% Direct Data Storage</h3>
+                    <p class="card-body">Your URL or text is burned straight into the visual 2D matrix itself. When any smartphone scans it, the device reads the text directly from the image.</p>
+                    <ul class="benefit-list">
+                        <li><i data-lucide="check"></i> <strong>Zero Expiration:</strong> Works forever as long as the printed medium exists.</li>
+                        <li><i data-lucide="check"></i> <strong>Zero Middlemen:</strong> No redirect server that can go down or demand money.</li>
+                        <li><i data-lucide="check"></i> <strong>Unlimited Scans:</strong> 1 scan or 10,000,000 scans — always free.</li>
+                        <li><i data-lucide="check"></i> <strong>Total Privacy:</strong> Your visitors navigate directly without 3rd-party tracking.</li>
+                    </ul>
+                </div>
+
+                <!-- The Commercial Trap -->
+                <div class="comparison-card glass-card trap-card">
+                    <div class="card-tag tag-danger">
+                        <i data-lucide="alert-triangle"></i> Commercial "Free" Generators
+                    </div>
+                    <h3 class="card-heading">The 14-Day Dynamic Trap</h3>
+                    <p class="card-body">Commercial websites encode <em>their own redirect domain</em> instead of your link (e.g. <code>qr-corp.co/x79a</code>), secretly turning your QR code into a hostage.</p>
+                    <ul class="danger-list">
+                        <li><i data-lucide="x"></i> <strong>14-Day Expiration:</strong> Code breaks unless you pay $25 - $40/month.</li>
+                        <li><i data-lucide="x"></i> <strong>Reprinting Cost:</strong> Printed menus, packaging & business cards become useless.</li>
+                        <li><i data-lucide="x"></i> <strong>Third-Party Failure:</strong> If their server crashes, your link fails.</li>
+                        <li><i data-lucide="x"></i> <strong>Intrusive Ads:</strong> Users see interstitials or ad banners before redirecting.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Versatile Use Cases -->
+    <section id="use-cases" class="use-cases-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Versatile Applications</span>
+                <h2 class="section-title">Built for Real-World Demands</h2>
+                <p class="section-desc">From boutique menus to enterprise packaging, your QR codes render sharp at any scale.</p>
+            </div>
+
+            <div class="use-cases-grid">
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="utensils"></i></div>
+                    <h4>Restaurant Menus</h4>
+                    <p>Print permanent QR codes on table stickers or acrylic stands. Update your menu PDF or website link anytime without reprinting.</p>
+                </div>
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="briefcase"></i></div>
+                    <h4>Business & vCards</h4>
+                    <p>Embed full contact details or digital portfolios directly into your business cards for instantaneous contact saving.</p>
+                </div>
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="package"></i></div>
+                    <h4>Product Packaging</h4>
+                    <p>High-resolution vector SVG exports ready for commercial packaging, manuals, warranty registration, and labels.</p>
+                </div>
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="wifi"></i></div>
+                    <h4>Guest Wi-Fi Sign-In</h4>
+                    <p>Allow clients, guests, or Airbnb visitors to join your secure Wi-Fi network instantly with zero manual password typing.</p>
+                </div>
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="ticket"></i></div>
+                    <h4>Events & Marketing</h4>
+                    <p>Posters, banner stands, flyers, and wristbands with custom "SCAN ME" call-to-action badges for maximum engagement.</p>
+                </div>
+                <div class="use-case-card glass-card">
+                    <div class="uc-icon-wrap"><i data-lucide="heart-handshake"></i></div>
+                    <h4>Payment & Donations</h4>
+                    <p>Encode direct PayPal, Venmo, Stripe checkout, or crypto payment addresses for instant contactless transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="faq-section">
+        <div class="container faq-container">
+            <div class="section-header text-center">
+                <span class="section-tag">Frequently Asked Questions</span>
+                <h2 class="section-title">Everything You Need to Know</h2>
+            </div>
+
+            <div class="faq-accordion">
+                <details class="faq-item glass-card" open>
+                    <summary class="faq-question">
+                        <span>How can this QR code be free forever with no expiration?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>QR code technology is an open international ISO standard (ISO/IEC 18004). When you generate a static QR code, the text or website link is translated directly into optical black and white patterns. No intermediate server or subscription is involved, meaning the QR code will function perpetually for centuries.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">
+                        <span>Can I print these QR codes on large posters or billboards?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes! You can download the <strong>SVG Vector</strong> format, which scales infinitely to any size without any pixelation or loss of quality. You can also adjust the Master Resolution slider up to 2400×2400px (300 DPI) for crisp high-resolution PNG prints.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">
+                        <span>Will my QR code work if I add a logo or change the colors?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes. We configure Error Correction Level to <strong>High (H - 30%)</strong> by default. This enables the QR code to recover even if up to 30% of its surface is covered by your custom logo or obscured. For best results, ensure good color contrast between the pattern and background.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">
+                        <span>Can I run this Python generator locally or offline?</span>
+                        <i data-lucide="chevron-down"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes! This entire suite is powered by clean Python code (<code>app.py</code> and <code>cli.py</code>). You can run it on your own machine completely offline with <code>python app.py</code> or batch generate QR codes directly in your terminal with <code>python cli.py "https://yourlink.com"</code>.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="logo-text-group">
+                    <span class="brand-name">Omni<span class="gradient-text">QR</span></span>
+                    <span class="brand-tagline">Permanent • Open Architecture • Forever Free</span>
+                </div>
+                <p class="footer-note">Standard ISO/IEC 18004 static QR code synthesis. 100% private, no tracking cookies, no server-side retention.</p>
+            </div>
+            <div class="footer-meta">
+                <p>© 2026 OmniQR Studio. Powered by Python & Pillow.</p>
+                <div class="footer-links">
+                    <a href="#generator-studio">Generator</a>
+                    <a href="#why-static">Comparison</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
